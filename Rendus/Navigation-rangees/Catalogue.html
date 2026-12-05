@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <base href="../../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LIBRARY — Exploration par rangées</title>
+  <link rel="stylesheet" href="Rendus/Navigation-rangees/rangees.css">
+</head>
+<body>
+  <svg class="symboles" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="pic-idea" viewBox="0 0 100 100"><path fill="currentColor" d="M50 12 Q56 44 88 50 Q56 56 50 88 Q44 56 12 50 Q44 44 50 12Z"/></symbol>
+    <symbol id="pic-mood" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="4"/><path fill="currentColor" d="M50 18 A32 32 0 0 1 50 82Z"/></symbol>
+    <symbol id="pic-layout" viewBox="0 0 100 100"><path d="M18 39 V18 H39 M61 18 H82 V39 M82 61 V82 H61 M39 82 H18 V61" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+    <symbol id="pic-prev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="pic-next" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="pic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </svg>
+  <header id="barre">
+    <div class="outils">
+      <h1>Références<span>.</span></h1><span id="total"></span>
+      <button id="shuffle" class="outil icone" aria-label="Mélanger les images" title="Mélanger les images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2c2.6 0 4.2-2.5 5.5-4.4M13 8.5c1.6-1.6 3.2-2.5 5-2.5h3m-4-4 4 4-4 4"/></svg></button>
+      <div class="recherche" role="search">
+        <label class="saisie"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="query" type="search" aria-label="Recherche par mots-clés ou numéro" placeholder="Rechercher…" autocomplete="off"></label>
+        <button id="filtres-btn" class="outil" aria-expanded="false" aria-controls="filtres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h3m5 0h10"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filtres <span id="nb-filtres"></span></button>
+        <button id="visuel-btn" class="outil" aria-label="Rechercher par image" title="Rechercher par image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg><span>Par image</span></button>
+        <input id="fichier" type="file" accept="image/*,.heic,.heif" hidden>
+        <div id="densite" role="group" aria-label="Densité des images">
+          <button data-taille="large" aria-label="Grandes images" title="Grandes images" aria-pressed="false"><i></i></button>
+          <button data-taille="medium" aria-label="Grille moyenne" title="Grille moyenne" aria-pressed="true"><i></i></button>
+          <button data-taille="small" aria-label="Planche-contact" title="Planche-contact" aria-pressed="false"><i></i></button>
+        </div>
+      </div>
+    </div>
+    <nav id="categories" aria-label="Catégories">
+      <button data-categorie="" aria-pressed="true">Toutes</button>
+      <button data-categorie="campagne" aria-pressed="false">Campagne</button>
+      <button data-categorie="editorial" aria-pressed="false">Éditorial</button>
+      <button data-categorie="packshot-still life" aria-pressed="false">Packshot-still life</button>
+      <button data-categorie="beaute-portrait" aria-pressed="false">Beauté-portrait</button>
+    </nav>
+    <div id="filtres" hidden>
+      <label>Catégorie<select id="cat-filtre"><option value="">Toutes</option></select></label>
+      <label>Secteur<select id="secteur"><option value="">Tous</option></select></label>
+      <label>Mood<select id="mood"><option value="">Tous</option></select></label>
+      <label>Dossier<select id="origines"><option value="">Tous</option></select></label>
+      <button id="retirer-filtres">Effacer les filtres</button>
+    </div>
+    <div id="reference" hidden><img alt=""><span></span><button aria-label="Retirer la référence visuelle">×</button></div>
+    <p id="message" role="status" hidden></p>
+  </header>
+  <main id="rangees" aria-label="Exploration par rangées" aria-busy="true"></main>
+  <div id="vide" hidden>Aucune référence trouvée. <button id="effacer">Effacer la recherche</button></div>
+  <div id="suite"><button type="button" aria-label="Afficher davantage de références">Afficher la suite ↓</button></div>
+  <div id="statut" class="lecteur" role="status" aria-live="polite"></div>
+  <div id="infobulle" role="tooltip" hidden><img alt="" hidden><span></span></div>
+  <dialog id="agrandissement" aria-label="Photographie agrandie">
+    <img id="grand-format" alt="">
+    <button id="fermer" type="button" aria-label="Fermer l’agrandissement" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </dialog>
+  <script defer src="Catalogue-donnees.js"></script>
+  <script defer src="interface/Index-photos.js"></script>
+  <script defer src="interface/recherche.js"></script>
+  <script defer src="Rendus/Exploration/echos.js"></script>
+  <script defer src="Rendus/Exploration/associations.js"></script>
+  <script defer src="Rendus/Navigation-rangees/catalogue.js"></script>
+  <script defer src="Rendus/Navigation-rangees/rangees.js"></script>
+</body>
+</html>
