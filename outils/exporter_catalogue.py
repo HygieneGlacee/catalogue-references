@@ -47,27 +47,44 @@ def pilotes():
     return resultat
 
 
+def fiche_initiale(numero, relatif):
+    return {"numero":numero, "titre":Path(relatif).stem, "categories":["À déterminer"],
+            "secteur":[], "mood":[], "lumiere":[], "couleur":"", "cadrage":[],
+            "sujet":[], "matiere_decor":[], "traitement":[], "epoque":None, "idee":"",
+            "procede_visuel":[], "credit":{}, "sources":[]}
+
+
 def exporter():
     db=sqlite3.connect(f"file:{BASE/'Inventaire-images.sqlite'}?mode=ro",uri=True,timeout=30)
-    anciens=pilotes()
+    personnel=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='origines_locales'").fetchone()
+    origines=dict(db.execute("SELECT dossier_id,libelle FROM origines_locales")) if personnel else ORIGINES
+    anciens={} if personnel else pilotes()
     records={}
     total=db.execute("SELECT count(*) FROM contenus WHERE type_media='fixe'").fetchone()[0]
-    requete="""SELECT c.sha256,fc.fiche_json,c.ancre_fiche_pilote,d.id,d.chemin,f.chemin_relatif,fc.mode_analyse
+    requete="""SELECT c.sha256,fc.fiche_json,c.ancre_fiche_pilote,d.id,d.chemin,f.chemin_relatif,fc.mode_analyse,s.position
     FROM contenus c JOIN fichiers f USING(sha256) JOIN dossiers d ON d.id=f.dossier_id
     LEFT JOIN fiches_classement fc USING(sha256)
-    WHERE fc.sha256 IS NOT NULL OR c.ancre_fiche_pilote IS NOT NULL
+    LEFT JOIN suite_classement s USING(sha256)
+    WHERE fc.sha256 IS NOT NULL OR c.ancre_fiche_pilote IS NOT NULL OR (? AND s.position IS NOT NULL)
     ORDER BY d.id,f.chemin_relatif"""
-    for sha,brut,ancre,folder,root,rel,mode in db.execute(requete):
+    for sha,brut,ancre,folder,root,rel,mode,numero in db.execute(requete,(bool(personnel),)):
         if sha not in records:
-            fiche=json.loads(brut) if brut else anciens[ancre].copy()
+            if brut:
+                fiche=json.loads(brut)
+            elif ancre:
+                fiche=anciens[ancre].copy()
+            else:
+                fiche=fiche_initiale(numero,rel)
             fiche.pop("sha256",None)
             fiche["annotation_locale"]=bool(mode and mode.startswith("Local ·") and "vérifié" not in mode and "contrôlé" not in mode)
             fiche["origines"]=[]
             fiche["image"]=quote(os.path.relpath(Path(root)/rel,BASE),safe="/")
             records[sha]=fiche
-        if ORIGINES[folder] not in records[sha]["origines"]:
-            records[sha]["origines"].append(ORIGINES[folder])
+        if origines[folder] not in records[sha]["origines"]:
+            records[sha]["origines"].append(origines[folder])
     db.close()
+    if personnel:
+        total=len(records)
     ordered=sorted(records.values(),key=lambda d:(isinstance(d["numero"],int),d["numero"]))
     dest=BASE/"Catalogue-donnees.js"
     with tempfile.NamedTemporaryFile("w",encoding="utf8",dir=BASE,delete=False) as file:

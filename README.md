@@ -2,6 +2,10 @@
 
 Ce dépôt contient le code du catalogue photo local. Le repère Git `stable-2026-12-05` conserve la version classique et la première variante Exploration.
 
+## Installer sa propre bibliothèque
+
+Depuis une copie du code, suivre le [guide d’installation sur Mac](Installation.md) pour choisir ses dossiers photo, construire leurs index et, si souhaité, activer le classement local par IA.
+
 ## Utiliser le catalogue sur le Mac
 
 Pour explorer une bibliothèque déjà indexée, ouvrir la [navigation par rangées](Rendus/Navigation-rangees/Catalogue.html). Les trois pictogrammes sous chaque photo permettent de suivre une idée, une ambiance ou une composition. Le [mémo de navigation](Rendus/Navigation-rangees/Navigation-et-enjeux.md) explique les gestes et le fonctionnement de l’accueil.

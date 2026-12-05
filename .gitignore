@@ -47,3 +47,7 @@
 !/Rendus/Navigation-rangees/Navigation-et-enjeux.md
 !/Rendus/Exploration/associations.js
 !/Rendus/Exploration/exploration.css
+
+!/Installation.md
+!/outils/initialiser_catalogue.py
+!/outils/preparer_modele_visuel.py
