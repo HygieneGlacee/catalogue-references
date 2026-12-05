@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><base href="../../"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Références — Exploration</title><link rel="stylesheet" href="interface/galerie.css"><link rel="stylesheet" href="Rendus/Exploration/exploration.css"></head>
+<body>
+<header class="mast"><div class="brand"><h1>Références<span aria-hidden="true">.</span></h1><p id="total"></p><button id="shuffle" aria-label="Mélanger les images" title="Mélanger les images"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2c2.6 0 4.2-2.5 5.5-4.4M13 8.5c1.6-1.6 3.2-2.5 5-2.5h3m-4-4 4 4-4 4"/></svg></button></div>
+<div class="tools" role="search">
+<label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="query" type="search" aria-label="Recherche par mots-clés ou numéro" placeholder="Rechercher…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+<button id="resume" hidden title="Reprendre la dernière exploration de cet onglet">Parcours</button>
+<button id="filters-toggle" aria-expanded="false" aria-controls="filters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m5 0h10"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Filtres<span id="filter-count"></span></button>
+<button id="upload"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>Par image</button>
+<input id="file" type="file" accept="image/*,.heic,.heif" hidden>
+<fieldset id="density"><legend class="sr">Densité de la grille</legend>
+<button data-size="large" aria-label="Grandes images" title="Grandes images" aria-pressed="false"><i></i></button><button data-size="medium" aria-label="Grille moyenne" title="Grille moyenne" aria-pressed="true"><i></i></button><button data-size="small" aria-label="Planche-contact" title="Planche-contact" aria-pressed="false"><i></i></button>
+</fieldset></div></header>
+<main id="main"><section id="filters" hidden aria-label="Filtres du catalogue">
+<label>Catégorie<select id="categories"><option value="">Toutes</option></select></label><label>Secteur<select id="secteur"><option value="">Tous</option></select></label><label>Mood<select id="mood"><option value="">Tous</option></select></label><label>Dossier<select id="origines"><option value="">Tous</option></select></label><button id="reset">Réinitialiser</button>
+</section>
+<p id="messages" role="status" hidden></p><div id="visual-query" hidden><img alt=""><span></span><button id="clear-upload" aria-label="Retirer la référence visuelle">×</button></div>
+<section id="gallery" aria-label="Images du catalogue"></section><div id="empty" hidden><h2>Aucun résultat</h2><p>Essaie un mot plus simple ou retire un filtre.</p><button id="clear">Effacer la recherche</button></div>
+<div class="end"><button id="more" hidden>Afficher la suite <span aria-hidden="true">↓</span></button></div>
+<footer><span id="status" aria-live="polite"></span><a href="Catalogue.html">Catalogue actuel ↗</a></footer>
+</main><div id="drop-layer" hidden><div>Déposer une image de référence</div></div>
+<dialog id="viewer" aria-label="Visionneuse de références"><div class="viewer-shell">
+<div class="viewer-top">
+<div class="viewer-id"><button id="close" title="Revenir à la grille (Échap)">← Grille</button><span id="ref"></span></div>
+<div class="viewer-actions"><button id="trail-toggle" aria-expanded="false" aria-controls="trail">Parcours <span id="trail-count">1</span></button><button id="details-toggle" aria-expanded="false" aria-controls="details">Détails</button></div>
+</div>
+<nav id="trail" aria-label="Branches du parcours" hidden><div id="tree"></div></nav>
+<div class="exploration"><div id="viewer-body"><section class="canvas" aria-label="Comparaison des images">
+<figure class="frame"><img id="hero" alt=""><figcaption id="source-name"></figcaption></figure>
+<figure id="compare-frame" class="frame" hidden><img id="preview-image" alt=""><figcaption id="preview-name"></figcaption><button id="dismiss" aria-label="Fermer la comparaison" title="Fermer la comparaison">×</button></figure>
+</section>
+<div class="focus-caption"><div><h2 id="focus-title"></h2><p id="bridge" hidden></p></div><div class="compare-actions"><button id="pivot" hidden>Explorer depuis cette image →</button><button id="prev" title="Comparer la suggestion précédente" aria-label="Comparer la suggestion précédente">‹</button><button id="next" title="Comparer la suggestion suivante" aria-label="Comparer la suggestion suivante">›</button></div></div>
+<aside id="details" hidden></aside></div>
+<section class="related" aria-label="Explorer autour de la photo">
+<div class="related-head"><h2>Explorer</h2><div class="history-controls" role="group" aria-label="Parcours"><button id="back-related" aria-label="Revenir dans le parcours" title="Revenir dans le parcours">←</button><button id="forward-related" aria-label="Avancer dans le parcours" title="Avancer dans le parcours">→</button></div></div>
+<div class="modes" role="group" aria-label="Type de rapprochement"><button data-mode="idea" aria-pressed="true" aria-keyshortcuts="1" title="Même idée (1)">Même idée</button><button data-mode="mood" aria-pressed="false" aria-keyshortcuts="2" title="Même ambiance (2)">Même ambiance</button><button data-mode="layout" aria-pressed="false" aria-keyshortcuts="3" title="Même composition (3)">Même composition</button></div>
+<div class="variation"><button id="regions-toggle" aria-controls="regions" aria-expanded="false">Cibler un détail</button><label id="variation-label"><input id="varier" type="checkbox"> Varier les sujets</label><span id="result-count"></span></div>
+<div id="regions" role="group" aria-label="Zone de la photo de départ" hidden></div>
+<div id="neighbors" aria-label="Images proches"></div></section></div>
+</div></dialog>
+<script defer src="Catalogue-donnees.js"></script><script defer src="interface/Index-photos.js"></script><script defer src="interface/recherche.js"></script><script defer src="Rendus/Exploration/echos.js"></script><script defer src="Rendus/Exploration/associations.js"></script><script defer src="Rendus/Exploration/galerie.js"></script>
+</body></html>
